@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrugX Launch — Commercial Analytics Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --border: #2a2d3e;
+    --accent: #4f8ef7;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --amber: #f39c12;
+    --text: #e0e4f0;
+    --muted: #8892a4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  header .badge {
+    background: #1e3a5f;
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .kpi-delta {
+    font-size: 0.8rem;
+  }
+
+  .green { color: var(--green); }
+  .red   { color: var(--red); }
+  .amber { color: var(--amber); }
+  .blue  { color: var(--accent); }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .chart-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .charts-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(42,45,62,0.6);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .tier-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .tier-a { background: rgba(231,76,60,0.15); color: var(--red); }
+  .tier-b { background: rgba(243,156,18,0.15); color: var(--amber); }
+  .tier-c { background: rgba(79,142,247,0.15); color: var(--accent); }
+
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .progress-bar-fill {
+    height: 6px;
+    border-radius: 4px;
+  }
+  .fill-green { background: var(--green); }
+  .fill-amber { background: var(--amber); }
+  .fill-red   { background: var(--red); }
+
+  footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🏥 DrugX Launch — Commercial Analytics Dashboard</h1>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:4px">Pharmaceutical Sales Performance | India Launch Q3 2026 | Week 8</p>
+  </div>
+  <span class="badge">LIVE MONITORING</span>
+</header>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Rx Volume (WTD)</div>
+    <div class="kpi-value blue">12,480</div>
+    <div class="kpi-delta green">▲ 14.2% vs. target</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Market Share</div>
+    <div class="kpi-value green">9.4%</div>
+    <div class="kpi-delta green">▲ 1.2pp vs. Week 7</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Call Plan Adherence</div>
+    <div class="kpi-value amber">81%</div>
+    <div class="kpi-delta red">▼ 4pp below 85% target</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Tier A HCP Coverage</div>
+    <div class="kpi-value green">94%</div>
+    <div class="kpi-delta green">▲ On track (target: 95%)</div>
+  </div>
+</div>
+
+<!-- Row 1: Rx Trend + Tier Distribution -->
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-title">Weekly Rx Volume — Actual vs. Target</div>
+    <canvas id="rxTrendChart" height="90"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">HCP Tier Distribution</div>
+    <canvas id="tierChart" height="90"></canvas>
+  </div>
+</div>
+
+<!-- Row 2: Market Share + Call Adherence + Territory Rx -->
+<div class="charts-grid-3">
+  <div class="chart-card">
+    <div class="chart-title">Market Share Trend (%)</div>
+    <canvas id="marketShareChart" height="140"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Rx by Territory (Top 6)</div>
+    <canvas id="territoryChart" height="140"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Call Plan Adherence by Region</div>
+    <canvas id="callPlanChart" height="140"></canvas>
+  </div>
+</div>
+
+<!-- Territory Table -->
+<div class="chart-card">
+  <div class="chart-title">Territory Performance Summary</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Territory</th>
+        <th>Region</th>
+        <th>Rx Volume</th>
+        <th>vs Target</th>
+        <th>Market Share</th>
+        <th>Call Adherence</th>
+        <th>Top HCP Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>T01 — Mumbai</td><td>West</td><td>2,140</td>
+        <td><span class="green">+18%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:88%"></div></div></td>
+        <td>11.2%</td><td>89%</td><td><span class="tier-badge tier-a">Tier A</span></td>
+      </tr>
+      <tr>
+        <td>T02 — Delhi</td><td>North</td><td>1,980</td>
+        <td><span class="green">+12%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:80%"></div></div></td>
+        <td>10.4%</td><td>85%</td><td><span class="tier-badge tier-a">Tier A</span></td>
+      </tr>
+      <tr>
+        <td>T03 — Bengaluru</td><td>South</td><td>1,750</td>
+        <td><span class="green">+9%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:75%"></div></div></td>
+        <td>9.8%</td><td>82%</td><td><span class="tier-badge tier-a">Tier A</span></td>
+      </tr>
+      <tr>
+        <td>T04 — Patna</td><td>East</td><td>920</td>
+        <td><span class="red">-8%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-red" style="width:40%"></div></div></td>
+        <td>6.1%</td><td>68%</td><td><span class="tier-badge tier-b">Tier B</span></td>
+      </tr>
+      <tr>
+        <td>T05 — Pune</td><td>West</td><td>1,340</td>
+        <td><span class="amber">+2%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-amber" style="width:60%"></div></div></td>
+        <td>8.3%</td><td>79%</td><td><span class="tier-badge tier-b">Tier B</span></td>
+      </tr>
+      <tr>
+        <td>T06 — Jaipur</td><td>North</td><td>840</td>
+        <td><span class="red">-14%</span><div class="progress-bar-bg"><div class="progress-bar-fill fill-red" style="width:32%"></div></div></td>
+        <td>5.4%</td><td>71%</td><td><span class="tier-badge tier-c">Tier C</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  <p>DrugX Commercial Analytics Dashboard | Built by Kiran Kumari, NIT Jamshedpur | Portfolio Project for ProcDNA BA Role</p>
+</footer>
+
+<script>
+const chartDefaults = {
+  color: '#8892a4',
+  font: { family: 'Segoe UI', size: 11 }
+};
+Chart.defaults.color = chartDefaults.color;
+Chart.defaults.font = chartDefaults.font;
+
+const gridColor = 'rgba(42,45,62,0.8)';
+
+// 1. Rx Trend Chart
+new Chart(document.getElementById('rxTrendChart'), {
+  type: 'line',
+  data: {
+    labels: ['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],
+    datasets: [
+      {
+        label: 'Actual Rx',
+        data: [4200, 5800, 7100, 8400, 9200, 10600, 11400, 12480],
+        borderColor: '#4f8ef7',
+        backgroundColor: 'rgba(79,142,247,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 4,
+      },
+      {
+        label: 'Target Rx',
+        data: [4000, 5500, 6800, 8000, 9000, 10200, 11000, 10900],
+        borderColor: '#2ecc71',
+        borderDash: [6,3],
+        tension: 0.4,
+        pointRadius: 3,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, beginAtZero: false }
+    }
+  }
+});
+
+// 2. Tier Donut
+new Chart(document.getElementById('tierChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Tier A (20%)', 'Tier B (48%)', 'Tier C (32%)'],
+    datasets: [{
+      data: [480, 1152, 768],
+      backgroundColor: ['#e74c3c', '#f39c12', '#4f8ef7'],
+      borderColor: '#1a1d27',
+      borderWidth: 3,
+    }]
+  },
+  options: {
+    cutout: '68%',
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 14 } }
+    }
+  }
+});
+
+// 3. Market Share Trend
+new Chart(document.getElementById('marketShareChart'), {
+  type: 'line',
+  data: {
+    labels: ['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],
+    datasets: [{
+      label: 'Market Share (%)',
+      data: [2.1, 3.8, 5.2, 6.4, 7.1, 7.9, 8.6, 9.4],
+      borderColor: '#2ecc71',
+      backgroundColor: 'rgba(46,204,113,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, min: 0, max: 14,
+           ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// 4. Territory Rx Bar
+new Chart(document.getElementById('territoryChart'), {
+  type: 'bar',
+  data: {
+    labels: ['T01','T02','T03','T05','T04','T06'],
+    datasets: [{
+      label: 'Rx Volume',
+      data: [2140, 1980, 1750, 1340, 920, 840],
+      backgroundColor: ['#4f8ef7','#4f8ef7','#4f8ef7','#f39c12','#e74c3c','#e74c3c'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: 'transparent' } }
+    }
+  }
+});
+
+// 5. Call Plan Adherence
+new Chart(document.getElementById('callPlanChart'), {
+  type: 'bar',
+  data: {
+    labels: ['West','North','South','Central','East'],
+    datasets: [{
+      label: 'Adherence %',
+      data: [88, 85, 82, 79, 71],
+      backgroundColor: ['#2ecc71','#2ecc71','#f39c12','#f39c12','#e74c3c'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'transparent' } },
+      y: {
+        grid: { color: gridColor },
+        min: 60, max: 100,
+        ticks: { callback: v => v + '%' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
